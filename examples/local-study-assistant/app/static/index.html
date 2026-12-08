@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local Study Assistant</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand-mark">LS</div>
+      <div><p class="eyebrow">PRIVATE BY DESIGN</p><h1>Local Study Assistant</h1></div>
+      <span class="runtime"><i></i><span id="runtime-label">Checking API…</span></span>
+    </header>
+    <section class="intro">
+      <p class="eyebrow">TURN NOTES INTO A STUDY GUIDE</p>
+      <h2>Make your study material<br><em>easier to review.</em></h2>
+      <p class="intro-copy">Paste a passage. The local model will create a concise summary and key points. Your requests are saved in this app’s local SQLite history.</p>
+    </section>
+    <section class="workspace">
+      <div class="panel input-panel">
+        <div class="panel-heading"><div><p class="eyebrow">01 / SOURCE</p><h3>Your study text</h3></div><span class="local-tag">STAYS ON THIS MACHINE</span></div>
+        <label class="sr-only" for="study-text">Study material</label>
+        <textarea id="study-text" maxlength="20000" placeholder="Paste lecture notes, textbook excerpts, or your own study material here…"></textarea>
+        <div class="input-footer"><span id="char-count">0 / 20,000 characters · minimum 30</span><button id="summarize-button" class="primary-button">Generate study guide <span>↗</span></button></div>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </div>
+      <div class="panel result-panel" id="result-panel">
+        <div class="panel-heading"><div><p class="eyebrow">02 / RESULT</p><h3>Summary</h3></div><span id="model-name" class="model-tag">LOCAL MODEL</span></div>
+        <div id="empty-result" class="empty-state"><div class="spark">✳</div><p>Your summary will appear here.</p><span>Generated results can contain mistakes. Check them against the source.</span></div>
+        <div id="result-content" class="hidden"><p id="summary-text" class="summary-text"></p><h4>Key points</h4><ol id="key-points"></ol></div>
+      </div>
+    </section>
+    <section class="history-section">
+      <div class="history-heading"><div><p class="eyebrow">03 / RECENT WORK</p><h3>Saved history</h3></div><button id="refresh-history" class="quiet-button">Refresh history ↻</button></div>
+      <div id="history-list" class="history-list"><p class="history-empty">Loading history…</p></div>
+    </section>
+    <footer><span>LOCAL STUDY ASSISTANT</span><span>FastAPI · Ollama · SQLite</span></footer>
+  </main>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
